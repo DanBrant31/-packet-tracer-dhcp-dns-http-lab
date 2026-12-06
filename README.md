@@ -40,7 +40,7 @@ Both devices connect to the switch with copper straight-through cables.
 | DHCP pool start | 192.168.10.100 |
 | Subnet mask | 255.255.255.0 |
 | DNS server | 192.168.10.10 |
-| Website name | web.office.local |
+| Website name | my.world.web |
 
 The low addresses are left free for devices that need fixed settings, and the DHCP pool starts at `.100`.
 
@@ -61,7 +61,7 @@ The low addresses are left free for devices that need fixed settings, and the DH
    - DNS server: `192.168.10.10`
    - Click **Save**.
 3. Go to **Services, DNS**, turn the service **On**, and add an A record:
-   - Name: `web.office.local`
+   - Name: `my.world.web`
    - Address: `192.168.10.10`
    - Click **Add**.
 4. Go to **Services, HTTP**, make sure the service is **On**, edit `index.html` to say "Welcome to the intranet," and click **Save**.
@@ -75,13 +75,13 @@ The low addresses are left free for devices that need fixed settings, and the DH
    ```
    ipconfig /all
    ```
-2. On the PC, open **Web Browser** and go to `web.office.local`.
+2. On the PC, open **Web Browser** and go to `my.world.web`.
 
 ## Expected results
 
 - The PC receives an address in the `192.168.10.x` range, starting at `192.168.10.100`.
 - The PC's DNS server is `192.168.10.10`.
-- The browser loads the "Welcome to the intranet" page when you enter `web.office.local`.
+- The browser loads the "My World Web" page when you enter `my.world.web`.
 
 
 ![Result](screenshots/web-page.png) 
@@ -89,7 +89,7 @@ The low addresses are left free for devices that need fixed settings, and the DH
 ## How it works
 
 1. The PC sends a DHCP request, and the server answers with an address, a mask and a DNS server.
-2. The PC asks the DNS server to resolve `web.office.local`, and the server returns `192.168.10.10`.
+2. The PC asks the DNS server to resolve `my.world.web`, and the server returns `192.168.10.10`.
 3. The browser requests the page from that address, and the HTTP service sends it back.
 
 ## Troubleshooting
